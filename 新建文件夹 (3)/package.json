@@ -1,0 +1,50 @@
+{
+  "name": "hsr-spire-web",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "description": "HSR themed slay-the-spire style web prototype",
+  "scripts": {
+    "start:web": "npx serve .",
+    "start": "npx electron .",
+    "pack": "npx electron-packager . \"星穹尖塔\" --platform=win32 --arch=x64 --out=dist --overwrite --ignore=\"^/dist$\"",
+    "dist": "npm run pack",
+    "dist:installer": "node node_modules/electron-builder/out/cli/cli.js --win --x64"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "app-builder-bin": "^5.0.0-alpha.10",
+    "electron": "^37.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.hsr.spire.web",
+    "productName": "星穹尖塔",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "game.js",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

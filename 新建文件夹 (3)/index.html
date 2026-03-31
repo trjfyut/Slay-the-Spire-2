@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>星穹尖塔：开拓回响</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="startSection" class="start-screen">
+        <div class="start-bg"></div>
+
+        <div id="mainMenuPanel" class="panel menu-panel">
+          <div class="title-wrap">
+            <h1 class="game-logo">星穹尖塔 II</h1>
+            <p class="subtitle">回响纪元</p>
+          </div>
+          <nav class="main-menu">
+            <button id="singleModeBtn" class="menu-btn">单人模式</button>
+            <button id="loadMenuBtn" class="menu-btn">读取存档</button>
+            <button id="settingsBtn" class="menu-btn">设置</button>
+            <button id="codexBtn" class="menu-btn">百科大全</button>
+            <button id="quitBtn" class="menu-btn">退出</button>
+          </nav>
+        </div>
+
+        <div id="characterMenuPanel" class="panel character-menu hidden">
+          <div class="start-header">
+            <h2>选择角色</h2>
+            <p class="subtitle">选择你的开拓角色，查看其可获得卡组后开始远征。</p>
+          </div>
+
+          <div id="characterList" class="character-list"></div>
+
+          <div class="start-preview">
+            <div class="panel preview-main">
+              <h2 id="charName">请选择角色</h2>
+              <p id="charDesc" class="hint">每名角色都有不同的起始卡组与卡池。</p>
+            </div>
+            <div class="panel preview-deck">
+              <h3>初始卡组</h3>
+              <div id="starterDeckPreview" class="deck-preview"></div>
+            </div>
+            <div class="panel preview-deck">
+              <h3>可获得卡组</h3>
+              <div id="rewardDeckPreview" class="deck-preview"></div>
+            </div>
+          </div>
+
+          <div class="start-actions">
+            <label class="slot-picker" for="startSlotSelect">
+              存档位
+              <select id="startSlotSelect">
+                <option value="1">槽位 1</option>
+                <option value="2">槽位 2</option>
+                <option value="3">槽位 3</option>
+              </select>
+            </label>
+            <button id="backToMenuBtn">返回</button>
+            <button id="startRunBtn" disabled>开始本局</button>
+          </div>
+        </div>
+
+        <div id="loadMenuPanel" class="panel character-menu hidden">
+          <div class="start-header">
+            <h2>读取存档</h2>
+            <p class="subtitle">选择一个存档位继续游戏。</p>
+          </div>
+          <div id="saveSlotList" class="save-slot-list"></div>
+          <div class="start-actions">
+            <button id="backFromLoadBtn">返回</button>
+          </div>
+        </div>
+
+        <div id="codexMenuPanel" class="panel character-menu hidden">
+          <div class="start-header">
+            <h2>百科大全</h2>
+            <p class="subtitle">卡牌检索与图鉴（含能力牌、道具与敌人）。</p>
+          </div>
+
+          <div class="codex-layout">
+            <aside class="panel codex-sidebar">
+              <h3>检索</h3>
+              <input id="codexSearch" class="codex-input" type="text" placeholder="搜索卡牌名..." />
+              <select id="codexTypeFilter" class="codex-select">
+                <option value="all">类型：全部</option>
+                <option value="attack">攻击</option>
+                <option value="skill">技能</option>
+                <option value="power">能力</option>
+              </select>
+              <select id="codexRarityFilter" class="codex-select">
+                <option value="all">稀有度：全部</option>
+                <option value="common">普通</option>
+                <option value="rare">稀有</option>
+                <option value="epic">史诗</option>
+                <option value="legendary">传奇</option>
+              </select>
+              <select id="codexCostFilter" class="codex-select">
+                <option value="all">费用：全部</option>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3+</option>
+              </select>
+              <select id="codexOwnerFilter" class="codex-select">
+                <option value="all">归属：全部</option>
+                <option value="trailblazer">开拓者</option>
+                <option value="march7">三月七</option>
+                <option value="danheng">丹恒</option>
+                <option value="sunday">星期日</option>
+              </select>
+
+              <h3>图鉴</h3>
+              <button id="codexModeCardsBtn" class="codex-mode-btn">卡牌库</button>
+              <button id="codexModeItemsBtn" class="codex-mode-btn">道具库</button>
+              <button id="codexModeEnemiesBtn" class="codex-mode-btn">敌人库</button>
+              <button id="codexModeCharactersBtn" class="codex-mode-btn">角色库</button>
+            </aside>
+
+            <section class="panel codex-content">
+              <h3 id="codexTitle">卡牌库</h3>
+              <div id="codexCardGrid" class="codex-card-grid"></div>
+              <div id="codexListView" class="codex-list hidden"></div>
+            </section>
+          </div>
+
+          <div class="start-actions">
+            <button id="backFromCodexBtn">返回</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="gameUI" class="hidden">
+        <header class="hudbar panel">
+          <div class="hud-left">
+            <h1>星穹尖塔：开拓回响</h1>
+            <p class="subtitle">星穹铁道同人卡牌爬塔</p>
+          </div>
+          <div class="hud-right">
+            <span class="chip chip-hp"><span class="chip-icon">❤</span>生命 <strong id="playerHp"></strong></span>
+            <span class="chip chip-block"><span class="chip-icon">🛡</span>护盾 <strong id="playerBlock"></strong></span>
+            <span class="chip chip-deck"><span class="chip-icon">🗂</span>牌库 <strong id="deckCount"></strong></span>
+            <span class="chip chip-discard"><span class="chip-icon">🗑</span>弃牌 <strong id="discardCount"></strong></span>
+            <span class="chip chip-floor" id="floorBadge">第 1 层</span>
+            <span class="chip chip-seed" id="seedBadge"></span>
+          </div>
+        </header>
+        <section class="panel run-items-panel">
+          <h3>本局道具</h3>
+          <div id="runItems" class="run-items"></div>
+        </section>
+
+        <section class="panel" id="mapSection">
+          <h2>航线地图</h2>
+          <p class="hint">选择一个节点继续前进。</p>
+          <div class="map-layout">
+            <div class="map-board-wrap">
+              <div id="mapBoard" class="map-board">
+                <svg id="mapLinks" class="map-links" viewBox="0 0 900 560" preserveAspectRatio="none"></svg>
+                <div id="mapNodes" class="map-nodes-layer"></div>
+                <div id="mapCursor" class="map-cursor hidden">🚄</div>
+              </div>
+            </div>
+            <aside class="map-legend">
+              <h3>图例</h3>
+              <p><span>❔</span> 事件</p>
+              <p><span>⚔️</span> 战斗</p>
+              <p><span>👿</span> 精英</p>
+              <p><span>🛠️</span> 休整</p>
+              <p><span>📦</span> 奇物</p>
+              <p><span>👑</span> 首领</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="battle-screen hidden" id="battleSection">
+          <div class="battle-stage panel">
+            <div class="stage-backdrop"></div>
+            <div id="playerActor" class="actor actor-player">
+              <div class="actor-figure">
+                <div id="playerAvatar" class="avatar">🚄</div>
+                <div class="energy-orb">
+                  <span class="energy-label">能量</span>
+                  <div id="energyPips" class="energy-pips"></div>
+                  <strong id="playerEnergy" class="energy-count"></strong>
+                </div>
+              </div>
+              <div class="actor-info">
+                <h3 id="playerNameBattle">开拓者小队</h3>
+                <div class="hpbar">
+                  <div id="playerHpBar" class="hpbar-fill"></div>
+                </div>
+                <p>生命 <span id="playerHpBattle"></span> · 护盾 <span id="playerBlockBattle"></span></p>
+              </div>
+            </div>
+
+            <div id="enemyActor" class="actor actor-enemy">
+              <div id="enemyAvatar" class="avatar enemy-avatar">👾</div>
+              <div class="actor-info">
+                <h3 id="enemyName"></h3>
+                <div class="hpbar enemy">
+                  <div id="enemyHpBar" class="hpbar-fill"></div>
+                </div>
+                <p>生命 <span id="enemyHp"></span> · 护盾 <span id="enemyBlock"></span></p>
+                <p class="intent">行动意图：<span id="enemyIntent"></span></p>
+              </div>
+            </div>
+
+            <div id="battleFx" class="battle-fx"></div>
+            <button id="endTurnBtn" class="end-turn">结束回合</button>
+          </div>
+
+          <div class="hand-wrap">
+            <div id="hand" class="hand"></div>
+          </div>
+        </section>
+
+        <section class="panel hidden" id="rewardSection">
+          <h2 id="rewardTitle">奖励</h2>
+          <p id="rewardDesc"></p>
+          <div id="rewardChoices" class="reward-choices"></div>
+          <button id="skipRewardBtn">跳过</button>
+        </section>
+
+        <section class="panel">
+          <h2>战报</h2>
+          <div id="log" class="log"></div>
+        </section>
+      </div>
+    </main>
+
+    <template id="cardTemplate">
+      <button class="card">
+        <div class="card-ribbon">
+          <div class="card-name"></div>
+        </div>
+        <div class="card-cost"></div>
+        <div class="card-art">
+          <div class="card-art-icon"></div>
+        </div>
+        <div class="card-type-badge"></div>
+        <div class="card-text"></div>
+      </button>
+    </template>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
